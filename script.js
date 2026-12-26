@@ -64,22 +64,27 @@ if (year) {
 
 
 // ========================================
-// QUOTE FORM SUBMISSION
+// QUOTE AND REVIEW FORMS
 // ========================================
 
-const form = document.getElementById("quote-form");
-const formMessage = document.getElementById("form-message");
+// Sends a form to the business inbox. buildPayload turns the
+// filled-in fields into the email contents.
+function setUpForm(id, successText, buildPayload) {
+  const form = document.getElementById(id);
+  const message = form?.querySelector(".form-message");
 
-function showFormMessage(text, state = "") {
-  formMessage.textContent = text;
-  formMessage.className = `form-message ${state}`.trim();
-}
+  if (!form || !message) {
+    return;
+  }
 
-if (form && formMessage) {
+  const showMessage = (text, state = "") => {
+    message.textContent = text;
+    message.className = `form-message ${state}`.trim();
+  };
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-
-    showFormMessage("");
+    showMessage("");
 
     // Validate required fields
     if (!form.reportValidity()) {
@@ -93,43 +98,22 @@ if (form && formMessage) {
       return;
     }
 
-    // Disable button during submission
+    const field = name => String(data.get(name) || "").trim();
     const submitButton = form.querySelector('button[type="submit"]');
     const originalButtonContent = submitButton.innerHTML;
 
     submitButton.disabled = true;
     submitButton.textContent = "Sending...";
-    showFormMessage("Submitting your request...");
-
-    // Collect customer information
-    const email = String(data.get("email") || "").trim();
-    const payload = {
-      name: String(data.get("name") || "").trim(),
-      phone: String(data.get("phone") || "").trim(),
-      service: String(data.get("service") || "").trim(),
-      location: String(data.get("location") || "").trim(),
-      details: String(data.get("details") || "").trim() || "Not provided",
-
-      // Email formatting
-      _subject: "New Mirys Cleanings Quote Request",
-      _template: "table"
-    };
-
-    // Email is optional, so only include it when there is one
-    if (email) {
-      payload.email = email;
-      payload._replyto = email;
-    }
+    showMessage("Sending...");
 
     try {
-      // Send data to FormSubmit
       const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ ...buildPayload(field), _template: "table" })
       });
 
       if (!response.ok) {
@@ -142,27 +126,56 @@ if (form && formMessage) {
         throw new Error(result.message || "Submission rejected");
       }
 
-      // Show confirmation
-      showFormMessage(
-        "Thank you! We got your request and will be in touch about your free quote.",
-        "success"
-      );
-
-      // Clear form
+      showMessage(successText, "success");
       form.reset();
 
     } catch (error) {
       console.error("Form submission error:", error);
-
-      showFormMessage(
-        "Sorry, we couldn't submit your request. Please try again.",
+      showMessage(
+        "Sorry, that didn't send. Please try again, or call or text 405-500-6287.",
         "error"
       );
 
     } finally {
-      // Re-enable submit button
       submitButton.disabled = false;
       submitButton.innerHTML = originalButtonContent;
     }
   });
 }
+
+setUpForm(
+  "quote-form",
+  "Thank you! We got your request and will be in touch about your free quote.",
+  field => {
+    const payload = {
+      name: field("name"),
+      phone: field("phone"),
+      service: field("service"),
+      location: field("location"),
+      details: field("details") || "Not provided",
+      _subject: "New Mirys Cleanings Quote Request"
+    };
+
+    // Email is optional, so only include it when there is one
+    if (field("email")) {
+      payload.email = field("email");
+      payload._replyto = field("email");
+    }
+
+    return payload;
+  }
+);
+
+// Reviews arrive by email. They are not posted automatically.
+setUpForm(
+  "review-form",
+  "Thank you for your review! We really appreciate it.",
+  field => ({
+    name: field("name"),
+    rating: field("rating"),
+    business: field("business") || "Not provided",
+    review: field("review"),
+    "OK to show on website": field("permission") || "No",
+    _subject: "New Mirys Cleanings Customer Review"
+  })
+);

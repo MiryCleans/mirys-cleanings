@@ -8,6 +8,9 @@ Open `index.html` in a browser, or from the project folder run `python3 -m http.
 ## Quote requests
 The form sends requests through FormSubmit (https://formsubmit.co) to the inbox set as `BUSINESS_EMAIL` in `script.js`. If you change that address, send a test request and click the activation link FormSubmit emails you.
 
+## Reviews
+The review form emails each review to the same inbox. Reviews are not posted automatically: add the ones customers gave permission to share to `index.html`.
+
 ## Publish using GitHub Pages
 1. Create a public repository and upload all files preserving `assets/` folder.
 2. In GitHub repository **Settings → Pages**, choose **Deploy from a branch**, `main`, `/ (root)` and save.
@@ -16,7 +19,8 @@ The form sends requests through FormSubmit (https://formsubmit.co) to the inbox 
 
 ## Photos and licensing
 - The two supplied logo files are local assets in `assets/`.
-- The two service illustrations (`assets/commercial.svg`, `assets/construction.svg`) are original drawings.
+- Photos are free stock images loaded from Unsplash (https://unsplash.com/license). They are not photos of our own work. The service-card photos are set in `styles.css`, and the photo row is in `index.html`.
+- `assets/commercial.svg` and `assets/construction.svg` are original drawings, shown only if a service-card photo can't load.
 - No client names, ratings, guarantees, address, phone numbers, or service area were invented. Update copy to match the actual business.
 
 ## Editing
