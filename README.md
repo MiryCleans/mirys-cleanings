@@ -5,10 +5,8 @@ A responsive, lightweight, no-framework site suitable for **GitHub Pages**. Uses
 ## Preview locally
 Open `index.html` in a browser, or from the project folder run `python3 -m http.server 8000` and open `http://localhost:8000`.
 
-## Important: configure quote requests
-Edit `script.js` and set `BUSINESS_EMAIL` to your cleaning business inbox.
-
-The existing form intentionally uses the customer's own **email application** to compose a request, at zero cost and without a backend. It does **not** silently send or save requests. The visitor must press **Send** in their mail app. For mobile users with configured mail apps, this is easy; for users without one, consider replacing it with a hosted form service (Formspree, Getform, etc.), which may have free-tier limits and separate data/privacy responsibilities. No working inbox was provided, so quote submission is **not activated** until configured.
+## Quote requests
+The form sends requests through FormSubmit (https://formsubmit.co) to the inbox set as `BUSINESS_EMAIL` in `script.js`. If you change that address, send a test request and click the activation link FormSubmit emails you.
 
 ## Publish using GitHub Pages
 1. Create a public repository and upload all files preserving `assets/` folder.
@@ -18,7 +16,7 @@ The existing form intentionally uses the customer's own **email application** to
 
 ## Photos and licensing
 - The two supplied logo files are local assets in `assets/`.
-- The three service-card background photographs are currently loaded by URL from Unsplash's image CDN (not downloaded), to keep the repository small. Their photo IDs are in `styles.css` (`.office-photo`, `.construction-photo`, `.custom-photo`). These photos have not been verified individually; before publishing commercially, confirm each individual photo's license and rights, and ideally download a compressed local copy to `assets/` and update those CSS references. Unsplash free-license terms: https://unsplash.com/license (free commercial usage for eligible Unsplash photos; extra rights for recognizable people/logos may still be needed).
+- The two service illustrations (`assets/commercial.svg`, `assets/construction.svg`) are original drawings.
 - No client names, ratings, guarantees, address, phone numbers, or service area were invented. Update copy to match the actual business.
 
 ## Editing

@@ -70,11 +70,16 @@ if (year) {
 const form = document.getElementById("quote-form");
 const formMessage = document.getElementById("form-message");
 
+function showFormMessage(text, state = "") {
+  formMessage.textContent = text;
+  formMessage.className = `form-message ${state}`.trim();
+}
+
 if (form && formMessage) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    formMessage.textContent = "";
+    showFormMessage("");
 
     // Validate required fields
     if (!form.reportValidity()) {
@@ -94,22 +99,27 @@ if (form && formMessage) {
 
     submitButton.disabled = true;
     submitButton.textContent = "Sending...";
-    formMessage.textContent = "Submitting your request...";
+    showFormMessage("Submitting your request...");
 
     // Collect customer information
+    const email = String(data.get("email") || "").trim();
     const payload = {
       name: String(data.get("name") || "").trim(),
-      email: String(data.get("email") || "").trim(),
       phone: String(data.get("phone") || "").trim(),
       service: String(data.get("service") || "").trim(),
       location: String(data.get("location") || "").trim(),
-      details: String(data.get("details") || "").trim(),
+      details: String(data.get("details") || "").trim() || "Not provided",
 
       // Email formatting
       _subject: "New Mirys Cleanings Quote Request",
-      _template: "table",
-      _replyto: String(data.get("email") || "").trim()
+      _template: "table"
     };
+
+    // Email is optional, so only include it when there is one
+    if (email) {
+      payload.email = email;
+      payload._replyto = email;
+    }
 
     try {
       // Send data to FormSubmit
@@ -133,8 +143,10 @@ if (form && formMessage) {
       }
 
       // Show confirmation
-      formMessage.textContent =
-        "Your request has been submitted! Thank you for contacting us.";
+      showFormMessage(
+        "Thank you! We got your request and will be in touch about your free quote.",
+        "success"
+      );
 
       // Clear form
       form.reset();
@@ -142,8 +154,10 @@ if (form && formMessage) {
     } catch (error) {
       console.error("Form submission error:", error);
 
-      formMessage.textContent =
-        "Sorry, we couldn't submit your request. Please try again.";
+      showFormMessage(
+        "Sorry, we couldn't submit your request. Please try again.",
+        "error"
+      );
 
     } finally {
       // Re-enable submit button

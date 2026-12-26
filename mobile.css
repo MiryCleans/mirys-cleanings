@@ -41,8 +41,8 @@
   .service-text { padding: 20px 22px 24px; }
   .service-text a { display: inline-flex; align-items: center; min-height: 44px; }
   .about-band { padding: 56px 0; }
-  .about-visual { height: 250px; }
-  .about-circle { width: 235px; }
+  .about-grid { gap: 28px; }
+  .about-copy { order: 0; }
   .steps { gap: 15px; }
   .steps article { padding: 10px 15px; }
   .step-number { margin-bottom: 12px; }
@@ -70,7 +70,6 @@
   .brand { font-size: 15px; }
   .hero h1 { font-size: 35px; }
   .floating-note { transform: none; }
-  .check-grid { gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
