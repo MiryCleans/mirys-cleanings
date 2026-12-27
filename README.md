@@ -6,7 +6,7 @@ A responsive, lightweight, no-framework site suitable for **GitHub Pages**. Uses
 Open `index.html` in a browser, or from the project folder run `python3 -m http.server 8000` and open `http://localhost:8000`.
 
 ## Quote requests
-The form sends requests through FormSubmit (https://formsubmit.co) to the inbox set as `BUSINESS_EMAIL` in `script.js`. If you change that address, send a test request and click the activation link FormSubmit emails you.
+Both forms send through Web3Forms (https://web3forms.com) to mirycleans@gmail.com. The public access key is `FORM_ACCESS_KEY` in `script.js`. The free plan covers 250 messages a month.
 
 ## Reviews
 The review form emails each review to the same inbox. Reviews are not posted automatically: add the ones customers gave permission to share to `index.html`.

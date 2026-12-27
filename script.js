@@ -3,11 +3,11 @@
 // MIRYS CLEANINGS - WEBSITE JAVASCRIPT
 // ========================================
 
-// Inbox that receives quote requests
-const BUSINESS_EMAIL = "mirycleans@gmail.com";
-
 // Free form submission service
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${BUSINESS_EMAIL}`;
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+
+// Public Web3Forms key (safe to show here). It delivers to mirycleans@gmail.com.
+const FORM_ACCESS_KEY = "00050f63-9f87-4f7c-9d24-b5968cf03a82";
 
 
 // ========================================
@@ -113,7 +113,11 @@ function setUpForm(id, successText, buildPayload) {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify({ ...buildPayload(field), _template: "table" })
+        body: JSON.stringify({
+          access_key: FORM_ACCESS_KEY,
+          from_name: "Mirys Cleanings Website",
+          ...buildPayload(field)
+        })
       });
 
       if (!response.ok) {
@@ -153,13 +157,13 @@ setUpForm(
       service: field("service"),
       location: field("location"),
       details: field("details") || "Not provided",
-      _subject: "New Mirys Cleanings Quote Request"
+      subject: "New Mirys Cleanings Quote Request"
     };
 
     // Email is optional, so only include it when there is one
     if (field("email")) {
       payload.email = field("email");
-      payload._replyto = field("email");
+      payload.replyto = field("email");
     }
 
     return payload;
@@ -176,6 +180,6 @@ setUpForm(
     business: field("business") || "Not provided",
     review: field("review"),
     "OK to show on website": field("permission") || "No",
-    _subject: "New Mirys Cleanings Customer Review"
+    subject: "New Mirys Cleanings Customer Review"
   })
 );
